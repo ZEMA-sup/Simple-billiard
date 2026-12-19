@@ -1,6 +1,5 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "Vector2.h"
 
 class Pocket {
 private:
