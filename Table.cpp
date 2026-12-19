@@ -241,17 +241,6 @@ void Table::resolveCollision(Ball& first, Ball& second) {
 
 	sf::Vector2f normal(delta.x / distance, delta.y / distance);
 
-	float overlap = minDistance - distance;
-
-	pos1.x -= normal.x * overlap * 0.5f;
-	pos1.y -= normal.y * overlap * 0.5f;
-
-	pos2.x += normal.x * overlap * 0.5f;
-	pos2.y += normal.y * overlap * 0.5f;
-
-	first.setPosition(pos1);
-	second.setPosition(pos2);
-
 	sf::Vector2f velocity1 = first.getVelocity();
 	sf::Vector2f velocity2 = second.getVelocity();
 
@@ -262,6 +251,17 @@ void Table::resolveCollision(Ball& first, Ball& second) {
 	if (velocityAlongNormal >= 0.0f) {
 		return;
 	}
+
+	float overlap = minDistance - distance;
+
+	pos1.x -= normal.x * overlap * 0.5f;
+	pos1.y -= normal.y * overlap * 0.5f;
+
+	pos2.x += normal.x * overlap * 0.5f;
+	pos2.y += normal.y * overlap * 0.5f;
+
+	first.setPosition(pos1);
+	second.setPosition(pos2);
 
 	const float restitution = 0.95f;
 
