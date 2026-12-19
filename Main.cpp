@@ -1,4 +1,4 @@
-#include "GameFunc.h"
+#include "GameSession.h"
 
 int main() {
 
