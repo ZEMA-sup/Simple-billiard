@@ -33,6 +33,6 @@ public:
 	bool isActive() const;
 
 	void stop();
-	void shootTowards(sf::Vector2f& target, float speed);
+	void shootTowards(const sf::Vector2f& target, float speed);
 	void drawAim(sf::RenderWindow& window, const sf::Vector2f& target) const;
 };
