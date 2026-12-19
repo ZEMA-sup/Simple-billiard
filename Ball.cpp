@@ -73,7 +73,7 @@ void Ball::stop() {
 }
 
 
-void Ball::shootTowards(sf::Vector2f& target, float speed) {
+void Ball::shootTowards(const sf::Vector2f& target, float speed) {
     Vector2 direction(
         position.getX()- target.x,
         position.getY()- target.y
