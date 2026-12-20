@@ -4,8 +4,8 @@
 
 class Ball {
 private:
-	Vector2 position;
-	Vector2 velocity;
+sf::Vector2f position;
+sf::Vector2f velocity;
 
 	float radius;
 
