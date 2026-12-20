@@ -145,9 +145,14 @@ void runGame(const std::string& firstPlayer,
 
         }
 
-        float dt = 1.0f / 120.0f;           //количество проверок физики в секунду
+       float dt = 1.0f / 60.0f;           //время одного кадра
 
-        table.update(dt, cueBall);
+        const int substeps = 2;             //количество проверок физики за кадр
+        float subDt = dt / substeps;
+
+        for (int i = 0; i < substeps; i++) {
+            table.update(subDt, cueBall);
+        }
 
         if (table.isShotInProgress() && table.allBallStop(cueBall)) {
             ShotResult result = table.takeResult();
