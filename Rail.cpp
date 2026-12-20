@@ -49,7 +49,7 @@ void Rail::resolveCollision(Ball& ball, float restitution) const {
 			float cross = edge.x * (center.y - a.y) - edge.y * (center.x - a.x);
 
 			if (cross > 0.0001f) hasPos = true;
-			if (cross < 0.0001f) hasNeg = true;
+			if (cross < -0.0001f) hasNeg = true;
 
 			float edgeLength2 = edge.x * edge.x + edge.y * edge.y;
 
