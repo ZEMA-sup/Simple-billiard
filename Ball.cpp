@@ -2,10 +2,7 @@
 #include "Ball.h"
 #include "Vector2.h"
 
-Ball::Ball(float x, float y, float r, sf::Color color)
-    : position(x, y), radius(r), active(true) {
-    velocity = Vector2(0, 0);
-
+Ball::Ball(float x, float y, float r, sf::Color color): position(x, y), velocity(0.0f,0.0f), radius(r), active(true) {
 
     shape.setRadius(r);
     shape.setFillColor(color);
@@ -35,10 +32,7 @@ void Ball::update(float dt) {
     position = position + velocity * dt;
 
     // Синхронизация графики с логикой
-    shape.setPosition(
-        sf::Vector2f( position.getX(), position.getY()
-        )
-    );
+    shape.setPosition(position);
 }
 
 sf::Vector2f Ball::getPosition() const {
@@ -54,11 +48,11 @@ float Ball::getSpeed() const {
 }
 
 sf::Vector2f Ball::getVelocity() const {
-    return sf::Vector2f(velocity.getX(), velocity.getY());
+    return velocity;
 }
 
 void Ball::setVelocity(const sf::Vector2f& newVelocity) {
-    velocity = Vector2(newVelocity.x, newVelocity.y);
+    velocity = newVelocity;
 }
 
 void Ball::draw(sf::RenderWindow& window) const {
@@ -69,15 +63,13 @@ void Ball::draw(sf::RenderWindow& window) const {
 }
 
 void Ball::stop() {
-    velocity = Vector2(0.0f, 0.0f);
+    velocity = sf::Vector2f(0.0f, 0.0f);
 }
 
 
 void Ball::shootTowards(const sf::Vector2f& target, float speed) {
-    Vector2 direction(
-        position.getX()- target.x,
-        position.getY()- target.y
-    );
+
+    sf::Vector2f direction = position - target;
 
     if (direction.length() == 0.0f) {
         return;
@@ -85,11 +77,11 @@ void Ball::shootTowards(const sf::Vector2f& target, float speed) {
 
     direction = direction.normalized();
 
-    velocity = direction * speed;   
+    velocity = direction * speed;
 }
 
 void Ball::setPosition(const sf::Vector2f& newPosition) {
-    position = Vector2(newPosition.x, newPosition.y);       
+    position = newPosition;
     shape.setPosition(newPosition);
 }
 
@@ -107,7 +99,7 @@ void Ball::drawAim(sf::RenderWindow& window, const sf::Vector2f& target) const {
         return;
     }
 
-    sf::Vector2f direction(position.getX() - target.x, position.getY() - target.y);
+    sf::Vector2f direction(position.x - target.x, position.y - target.y);
 
     float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
 
@@ -118,8 +110,6 @@ void Ball::drawAim(sf::RenderWindow& window, const sf::Vector2f& target) const {
     direction.x /= length;
     direction.y /= length;
 
-    sf::Vertex line[] = {{{ position.getX(), position.getY() }, sf::Color::White },
-                         {{ position.getX() + direction.x * 500.0f, position.getY() + direction.y * 500.0f}, 
-                            sf::Color::White } };
+    sf::Vertex line[] = { { position, sf::Color::White }, { position + direction * 500.0f, sf::Color::White }};
     window.draw(line, 2, sf::PrimitiveType::Lines);
 }
