@@ -21,9 +21,8 @@ void Ball::update(float dt) {
     float speed = velocity.length();
     float stopping = friction * g * dt;
 
-    // порог остановки
     if (speed <= stopping || speed <= 5.0f) {
-        velocity = Vector2(0.0f, 0.0f);
+        velocity = sf::Vector2f(0.0f, 0.0f);
     }
     else {
         velocity = velocity - velocity.normalized() * stopping;
@@ -31,8 +30,7 @@ void Ball::update(float dt) {
 
     position = position + velocity * dt;
 
-    // Синхронизация графики с логикой
-    shape.setPosition(position);
+    shape.setPosition(position);    
 }
 
 sf::Vector2f Ball::getPosition() const {
